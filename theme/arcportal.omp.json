@@ -1,19 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-   "palette": {
+  "palette": {
     "shadow": "#1a1b26",
     "midnight": "#1D0D31",
     "coffee": "#1E0D17",
     "gray": "#A3A4A9",
-    "white": "#EFE0CD",
+    "white": "#FAF6F0",
     "soft_cyan": "#84F2EA",
     "spring_green": "#30F287",
-    "amber": "#FFBC13",
+    "amber": "#ffc533",
     "red": "#FA0D0E",
     "carrot": "#fd4b10",
-    "dark_cyan":"#438487",
-    "sage_green":"#689d6a",
-    "gold":"#d79920",
+    "dark_cyan": "#438487",
+    "sage_green": "#689d6a",
+    "gold": "#d79920",
     "t-background": "p:main-bg"
   },
   "blocks": [
@@ -27,38 +27,45 @@
           "type": "text"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<p:p:main-bg>\ue0b0</>",
           "background": "p:soft_cyan",
           "foreground": "p:soft_cyan",
           "style": "diamond",
           "template": "\ue0b0",
-          "type": "session",
+          "type": "text",
           "trailing_diamond": "\ue0b0"
         },
-
         {
           "leading_diamond": "<transparent,background>\ue0b0</>",
-          "background": "p:spring_green",
-          "foreground": "p:midnight",
+          "background": "p:t-background",
+          "foreground": "p:white",
           "powerline_symbol": "\ue0b0",
           "properties": {
             "style": "agnoster_short",
-            "max_depth": 2,
-            "hidden_root_location": true
+            "max_depth": 1,
+            "hidden_root_location": true,
+            "home_icon": "󰐷 ",
+            "folder_icon": " ",
+            "folder_separator_icon": "/ "
           },
           "style": "diamond",
           "template": " {{ path .Path .Location }} ",
           "type": "path",
+          "trailing_diamond": "<transparent,background>\ue0b0</>"
+        },
+        {
+          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "background": "p:spring_green",
+          "foreground": "p:spring_green",
+          "style": "diamond",
+          "template": "\ue0b0",
+          "type": "text",
           "trailing_diamond": "\ue0b0"
         },
-
         {
           "leading_diamond": "<transparent,background>\ue0b0</>",
           "background": "p:amber",
           "foreground": "p:amber",
-          "properties": {
-            "windows": "\uf17a"
-          },
           "style": "diamond",
           "template": "\uE0B0",
           "type": "text",
@@ -66,15 +73,27 @@
         },
         {
           "leading_diamond": "<transparent,background>\ue0b0</>",
-          "background": "p:white",
-          "background_templates": [
-            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:carrot{{ end }}",
-            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:gold{{ end }}",
-            "{{ if gt .Ahead 0 }}p:sage_green{{ end }}",
-            "{{ if gt .Behind 0 }}p:dark_cyan{{ end }}",
-            "{{ if .UpstreamGone }}p:gray{{ end }}"
-          ],
+          "background": "p:red",
           "foreground": "p:white",
+          "properties": {
+            "always_enabled": true
+          },
+          "style": "diamond",
+          "template": " 󰧔 {{ .FormattedMs }} ",
+          "type": "executiontime",
+          "trailing_diamond": "\ue0b0"
+        },
+        {
+          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "background": "p:t-background",
+          "foreground": "p:white",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:amber{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}",
+            "{{ if gt .Ahead 0 }}p:spring_green{{ end }}",
+            "{{ if gt .Behind 0 }}p:soft_cyan{{ end }}",
+            "{{ if .UpstreamGone }}p:carrot{{ end }}"
+          ],
           "properties": {
             "azure_devops_icon": "\uebd8 ",
             "bitbucket_icon": "\uf171 ",
@@ -91,22 +110,9 @@
             "tag_icon": "\uf412 "
           },
           "style": "diamond",
-          "template": " {{ if( .UpstreamIcon ) }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:white>\uf044 {{.Working.String}}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <p:white>\uf046 {{.Staging.String}}</>{{ end }}{{ if gt .StashCount 0 }}  \ueb4b {{.StashCount}}{{ end }}{{ if gt .WorktreeCount 0 }}{{if .IsWorkTree}}<p:white>{{ end }}  \uf1bb {{if .IsWorkTree}}</>{{ end }}{{.WorktreeCount}}{{ end }} ",
+          "template": " {{ if( .UpstreamIcon ) }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:carrot>\uf044 {{.Working.String}}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <p:dark_cyan>\uf046 {{.Staging.String}}</>{{ end }}{{ if gt .StashCount 0 }}  \ueb4b {{.StashCount}}{{ end }}{{ if gt .WorktreeCount 0 }}{{if .IsWorkTree}}<p:sage_green>{{ end }}  \uf1bb {{if .IsWorkTree}}</>{{ end }}{{.WorktreeCount}}{{ end }} ",
           "type": "git",
-          "trailing_diamond": "\ue0b0"
-        },
-        {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
-          "background": "p:red",
-          "foreground": "p:white",
-          "powerline_symbol": "\ue0b0",
-          "properties": {
-            "always_enabled": true
-          },
-          "style": "diamond",
-          "template": " \uf064 {{ .FormattedMs }} 󰧔  ",
-          "type": "executiontime",
-          "trailing_diamond": "\ue0b0"
+          "trailing_diamond": "<transparent,background>\ue0b0</>"
         },
         {
           "background": "p:red",
