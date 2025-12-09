@@ -5,7 +5,7 @@
     "midnight": "#1D0D31",
     "coffee": "#1E0D17",
     "gray": "#A3A4A9",
-    "white": "#FAF6F0",
+    "white": "#f5ede0",
     "soft_cyan": "#84F2EA",
     "spring_green": "#30F287",
     "amber": "#ffc533",
@@ -27,7 +27,7 @@
           "type": "text"
         },
         {
-          "leading_diamond": "<p:p:main-bg>\ue0b0</>",
+          "leading_diamond": "<background, p:t-background>\ue0d7</>",
           "background": "p:soft_cyan",
           "foreground": "p:soft_cyan",
           "style": "diamond",
@@ -36,7 +36,7 @@
           "trailing_diamond": "\ue0b0"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<transparent, p:t-background>\ue0d7</>",
           "background": "p:t-background",
           "foreground": "p:white",
           "powerline_symbol": "\ue0b0",
@@ -44,17 +44,17 @@
             "style": "agnoster_short",
             "max_depth": 1,
             "hidden_root_location": true,
-            "home_icon": "󰐷 ",
-            "folder_icon": " ",
-            "folder_separator_icon": "/ "
+            "home_icon": "\udb81\udddd ",
+            "folder_icon": "..",
+            "folder_separator_icon": "/"
           },
           "style": "diamond",
-          "template": " {{ path .Path .Location }} ",
+          "template": " {{ .Path }} ",
           "type": "path",
-          "trailing_diamond": "<transparent,background>\ue0b0</>"
+          "trailing_diamond": "<transparent,p:t-background>\ue0b0</>"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<background, p:t-background>\ue0d7</>",
           "background": "p:spring_green",
           "foreground": "p:spring_green",
           "style": "diamond",
@@ -63,7 +63,7 @@
           "trailing_diamond": "\ue0b0"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<background, p:t-background>\ue0d7</>",
           "background": "p:amber",
           "foreground": "p:amber",
           "style": "diamond",
@@ -72,7 +72,7 @@
           "trailing_diamond": "\ue0b0"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<background, p:t-background>\ue0d7</>",
           "background": "p:red",
           "foreground": "p:white",
           "properties": {
@@ -84,7 +84,7 @@
           "trailing_diamond": "\ue0b0"
         },
         {
-          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "leading_diamond": "<transparent, p:t-background>\ue0d7</>",
           "background": "p:t-background",
           "foreground": "p:white",
           "foreground_templates": [
@@ -112,7 +112,7 @@
           "style": "diamond",
           "template": " {{ if( .UpstreamIcon ) }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:carrot>\uf044 {{.Working.String}}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <p:dark_cyan>\uf046 {{.Staging.String}}</>{{ end }}{{ if gt .StashCount 0 }}  \ueb4b {{.StashCount}}{{ end }}{{ if gt .WorktreeCount 0 }}{{if .IsWorkTree}}<p:sage_green>{{ end }}  \uf1bb {{if .IsWorkTree}}</>{{ end }}{{.WorktreeCount}}{{ end }} ",
           "type": "git",
-          "trailing_diamond": "<transparent,background>\ue0b0</>"
+          "trailing_diamond": "<transparent,p:t-background>\ue0b0</>"
         },
         {
           "background": "p:red",
